@@ -1,0 +1,10 @@
+ultralytics
+opencv-python
+librosa
+moviepy
+fastapi
+uvicorn
+requests
+python-dotenv
+scipy
+soundfile

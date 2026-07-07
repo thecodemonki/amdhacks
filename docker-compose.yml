@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/clips:/app/clips
+      - ./backend/router_history.json:/app/router_history.json
+    environment:
+      - FIREWORKS_API_KEY=${FIREWORKS_API_KEY}
+      - GEMMA_MODEL=${GEMMA_MODEL:-accounts/fireworks/models/gemma2-9b-it}
+      - HOST=0.0.0.0
+      - PORT=8000
+    restart: always
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: always
